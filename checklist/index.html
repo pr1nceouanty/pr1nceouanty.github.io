@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" class="v-editorial">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Identity Verification Checklist: What to Test in FaceOnLive</title>
+<meta name="description" content="My working checklist for testing a FaceOnLive identity check: documents, selfie liveness, face match, AML screening, and when to send a case to manual review.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="pr1nceouanty">
+<link rel="canonical" href="https://pr1nceouanty.github.io/checklist/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FaceOnLive">
+<meta property="og:title" content="Identity Verification Checklist: What to Test in FaceOnLive">
+<meta property="og:description" content="My working checklist for testing a FaceOnLive identity check: documents, selfie liveness, face match, AML screening, and when to send a case to manual review.">
+<meta property="og:url" content="https://pr1nceouanty.github.io/checklist/">
+<meta property="og:image" content="/assets/og-checklist.svg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://pr1nceouanty.github.io/#site", "name": "FaceOnLive notes", "url": "https://pr1nceouanty.github.io/checklist/", "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "/"}, {"@type": "ListItem", "position": 2, "name": "Checklist", "item": "/checklist/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I still need manual review if I use FaceOnLive?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, I would keep it. Old documents, glare, cropped photos, poor lighting and identical twins are known weak spots, so a person should look at unclear or borderline cases."}}, {"@type": "Question", "name": "What does a FaceOnLive check include?", "acceptedAnswer": {"@type": "Answer", "text": "A selfie and an ID document are matched and checked, with liveness to catch spoofing, a face match against the document portrait, and AML, PEP and sanctions screening as part of onboarding."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>FaceOnLive notes</span></a>
+<nav class="top" aria-label="Pages"><a href="/">Start</a><a href="/how-it-works/">How it works</a><a href="/checklist/" aria-current="page">Checklist</a><a href="/faq/">FAQ</a></nav>
+<button class="theme" type="button" aria-label="Toggle colour theme">◐</button>
+</div></header>
+<div class="hero"><div class="wrap">
+<h1>A Plain Checklist for Running Identity Verification with FaceOnLive</h1>
+<p class="lead">These are my notes on what to check before and during a FaceOnLive rollout, written from the point of view of someone who has to sign it off. The list is short on purpose, so you can run it in an afternoon with a handful of real test cases.</p>
+<p><a class="cta" href="https://faceonlive.com/?utm_source=github&utm_medium=pages&utm_campaign=pr1nceouanty">Run a test verification</a>
+<a class="cta secondary" href="/how-it-works/">See how it works</a></p>
+<ul class="trust"><li>Handles passports, national ID cards, driver licences and residence permits</li><li>Liveness checks are built to reject a photo of a photo and a screen replay</li><li>Face match and AML, PEP and sanctions screening sit in the same onboarding flow</li></ul>
+</div></div>
+
+<main id="main"><section class="block"><div class="wrap"><nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#s0">Start with the documents you really see</a></li><li><a href="#s1">Know the weak spots and plan for them</a></li><li><a href="#s2">Comparing against other providers</a></li></ol></nav><h2 id="s0">Start with the documents you really see</h2><p>Before any technical test, write down which documents your customers will hold up to the camera. A marketplace with local sellers needs a different mix from a crypto exchange with users in forty countries.</p><p>Then test those exact documents, not just the clean sample ones. Real IDs are worn, scratched and sometimes years out of date.</p></div></section><section class="block"><div class="wrap"><h2 id="s1">Know the weak spots and plan for them</h2><p>Very old documents, glare, cropped photos and poor lighting are where automated checks struggle, and identical twins can fool a face match. None of this is unusual for any provider, but it means you should keep manual review in the loop.</p><p>I would decide up front what happens to a borderline case: retry, human review, or decline. Write it down so support staff are not improvising.</p></div></section><section class="block"><div class="wrap"><h2 id="s2">Comparing against other providers</h2><p>If you are also looking at Onfido, Jumio, Sumsub, Veriff, Persona, Au10tix or ID.me, run the same set of test documents through each one. Compare on your own cases: document coverage for your countries, how liveness failures are reported, and whether AML screening is included or sold separately.</p><p>Keep a simple table of results, with the date of each test. Vendor feature lists change, so your own test log is the better record.</p></div></section><section class="block"><div class="wrap"><h2>Before you trust a result</h2><ul class="check"><li>List the document types and issuing countries your users actually carry</li><li>Run one clean passport and confirm every field reads correctly</li><li>Repeat with a national ID and a driver licence from a different country</li><li>Try a residence permit, since layouts vary a lot between countries</li><li>Submit a photo taken with glare on the laminate and note the result</li><li>Submit a cropped document with a corner missing and check the error message</li><li>Test in a dim room and see whether the user is told to fix it</li><li>Hold up a printed photo and a phone screen to confirm liveness rejects both</li><li>Compare a genuine selfie against the document portrait and log the match outcome</li><li>Run a known test name through AML, PEP and sanctions screening</li><li>Decide which results go to a person for manual review, and who owns that queue</li><li>Check the integration on web and on mobile, using the API or SDK you will ship</li></ul></div></section><section class="block"><div class="wrap"><h2>Questions</h2><details><summary>Do I still need manual review if I use FaceOnLive?</summary><p>Yes, I would keep it. Old documents, glare, cropped photos, poor lighting and identical twins are known weak spots, so a person should look at unclear or borderline cases.</p></details><details><summary>What does a FaceOnLive check include?</summary><p>A selfie and an ID document are matched and checked, with liveness to catch spoofing, a face match against the document portrait, and AML, PEP and sanctions screening as part of onboarding.</p></details></div></section>
+<section class="block"><div class="wrap"><h2>Keep reading</h2><div class="next">
+<a href="/">Start<span>the process</span></a><a href="/how-it-works/">How it works<span>the full workflow</span></a><a href="/faq/">FAQ<span>common questions</span></a>
+</div></div></section>
+</main>
+<footer class="site"><div class="wrap">
+<p>Notes kept by pr1nceouanty. Tool: <a href="https://faceonlive.com">faceonlive.com</a></p>
+<p><a href="/">Start</a> · <a href="/how-it-works/">How it works</a> ·
+<a href="/checklist/">Checklist</a> · <a href="/faq/">FAQ</a></p>
+</div></footer>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>

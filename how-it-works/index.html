@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" class="v-editorial">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How FaceOnLive Works: Selfie, ID Check and Face Match Steps</title>
+<meta name="description" content="Notes on how FaceOnLive verifies identity: document capture, liveness, face match, AML screening and where manual review still matters.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="pr1nceouanty">
+<link rel="canonical" href="https://pr1nceouanty.github.io/how-it-works/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FaceOnLive">
+<meta property="og:title" content="How FaceOnLive Works: Selfie, ID Check and Face Match Steps">
+<meta property="og:description" content="Notes on how FaceOnLive verifies identity: document capture, liveness, face match, AML screening and where manual review still matters.">
+<meta property="og:url" content="https://pr1nceouanty.github.io/how-it-works/">
+<meta property="og:image" content="/assets/og-guide.svg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://pr1nceouanty.github.io/#site", "name": "FaceOnLive notes", "url": "https://pr1nceouanty.github.io/how-it-works/", "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "/"}, {"@type": "ListItem", "position": 2, "name": "How it works", "item": "/how-it-works/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does a user need to complete a check?", "acceptedAnswer": {"@type": "Answer", "text": "A supported ID document and a device with a camera. Good lighting and a flat, uncropped photo of the document make a pass more likely."}}, {"@type": "Question", "name": "Can a photo or a video on a screen get past it?", "acceptedAnswer": {"@type": "Answer", "text": "Liveness checks are built to reject those attempts. No check is perfect, which is why unclear cases should go to manual review."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>FaceOnLive notes</span></a>
+<nav class="top" aria-label="Pages"><a href="/">Start</a><a href="/how-it-works/" aria-current="page">How it works</a><a href="/checklist/">Checklist</a><a href="/faq/">FAQ</a></nav>
+<button class="theme" type="button" aria-label="Toggle colour theme">◐</button>
+</div></header>
+<div class="hero"><div class="wrap">
+<h1>How FaceOnLive Checks a Person From Selfie to Screening Result</h1>
+<p class="lead">FaceOnLive turns a selfie and an ID document into a verification decision that a business can use for KYC onboarding. These notes walk through the flow in the order the user sees it, then cover where it stumbles.</p>
+<p><a class="cta" href="https://faceonlive.com/?utm_source=github&utm_medium=pages&utm_campaign=pr1nceouanty">Request a test run</a>
+<a class="cta secondary" href="/how-it-works/">See how it works</a></p>
+<ul class="trust"><li>Handles passports, national IDs, driver licences and residence permits</li><li>Liveness check rejects a photo of a photo and screen replays</li><li>Manual review stays available for unclear or borderline cases</li></ul>
+</div></div>
+
+<main id="main"><section class="block"><div class="wrap"><nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#s0">Where the flow runs into trouble</a></li><li><a href="#s1">Why manual review still matters</a></li><li><a href="#s2">Who tends to use it</a></li><li><a href="#s3">How it sits next to other providers</a></li></ol></nav><h2 id="s0">Where the flow runs into trouble</h2><p>Very old documents, glare on the card, cropped photos and poor lighting are the usual causes of weak results.</p><p>Identical twins are another hard case, because two different people can look close enough to confuse a face match.</p></div></section><section class="block"><div class="wrap"><h2 id="s1">Why manual review still matters</h2><p>Automated checks do not settle every case, so a human reviewer should stay in the loop for borderline results.</p><p>A sensible setup sends unclear captures and near-miss matches to a person. Clear passes and clear failures can be handled automatically.</p></div></section><section class="block"><div class="wrap"><h2 id="s2">Who tends to use it</h2><p>The typical buyers are fintech, crypto, marketplaces, gaming, telecom and HR onboarding teams. All of them need to know who is signing up before giving access to money, listings or accounts.</p><p>The same document-plus-selfie flow fits all of these, though the risk rules around it differ by industry.</p></div></section><section class="block"><div class="wrap"><h2 id="s3">How it sits next to other providers</h2><p>Onfido, Jumio, Sumsub, Veriff, Persona and Au10tix all work on the same basic pattern of document, selfie and liveness. ID.me is often compared too, though it is better known as a digital identity credential service.</p><p>The useful differences are in document coverage, review tools, screening options and pricing. Test each one with your own documents and your own user base before choosing.</p></div></section><section class="block"><div class="wrap"><h2>Step by step</h2><ol class="steps"><li><h3>Add the API or SDK</h3><p>The business connects FaceOnLive to its web or mobile app through an API or SDK. The app decides when to start a check, usually at sign-up or before a first payment.</p></li><li><h3>Capture the ID document</h3><p>The user picks a document type and photographs it. The document is read and checked for basic signs of tampering, and a blurry or cropped shot is usually sent back for a retake.</p></li><li><h3>Take a live selfie</h3><p>The user takes a selfie on the spot. Liveness checks look for a real person in front of the camera, so a printed photo or a video played on another screen should fail.</p></li><li><h3>Match face to document portrait</h3><p>The selfie is compared with the portrait printed on the document. The result is a match decision that depends on both images being clear enough to compare.</p></li><li><h3>Screen AML, PEP and sanctions lists</h3><p>The verified identity is checked against AML, PEP and sanctions lists as part of onboarding. The business then gets a result to approve, reject or send to a person for review.</p></li></ol></div></section><section class="block"><div class="wrap"><h2>Questions</h2><details><summary>What does a user need to complete a check?</summary><p>A supported ID document and a device with a camera. Good lighting and a flat, uncropped photo of the document make a pass more likely.</p></details><details><summary>Can a photo or a video on a screen get past it?</summary><p>Liveness checks are built to reject those attempts. No check is perfect, which is why unclear cases should go to manual review.</p></details></div></section>
+<section class="block"><div class="wrap"><h2>Keep reading</h2><div class="next">
+<a href="/">Start<span>the process</span></a><a href="/checklist/">Checklist<span>the checks</span></a><a href="/faq/">FAQ<span>common questions</span></a>
+</div></div></section>
+</main>
+<footer class="site"><div class="wrap">
+<p>Notes kept by pr1nceouanty. Tool: <a href="https://faceonlive.com">faceonlive.com</a></p>
+<p><a href="/">Start</a> · <a href="/how-it-works/">How it works</a> ·
+<a href="/checklist/">Checklist</a> · <a href="/faq/">FAQ</a></p>
+</div></footer>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>
